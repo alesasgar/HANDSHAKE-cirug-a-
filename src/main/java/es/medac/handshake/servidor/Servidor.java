@@ -14,22 +14,22 @@ import java.util.Collections;
  *
  * Argumentos (todos opcionales):
  *   1. puerto            (por defecto 5000)
- *   2. temática          (por defecto "Demo")
+ *   2. temática          (por defecto "Cirugia")
  *   3. duración en seg.  (por defecto 180)
  *   4. fichero de la BD  (por defecto podio.db)
  *
- * Ejemplo: java -cp handshake.jar es.medac.handshake.servidor.Servidor 5000 Cocina 240 podio.db
+ * Ejemplo: java -cp handshake.jar es.medac.handshake.servidor.Servidor 5000 Cirugia 180 podio.db
  */
 public class Servidor {
 
-    /** Cambiad esta línea para usar vuestro juego en lugar del de ejemplo. */
+    /** Nuestro juego: «Cirugía de urgencia». (Plan B: volver a new JuegoDemo()). */
     private static Juego crearJuego() {
-        return new JuegoDemo();
+        return new JuegoCirugia();
     }
 
     public static void main(String[] args) throws Exception {
         int puerto = args.length > 0 ? Integer.parseInt(args[0]) : Protocolo.PUERTO_POR_DEFECTO;
-        String tematica = args.length > 1 ? args[1] : "Demo";
+        String tematica = args.length > 1 ? args[1] : "Cirugia";
         int duracion = args.length > 2 ? Integer.parseInt(args[2]) : 180;
         String bd = args.length > 3 ? args[3] : "podio.db";
 
