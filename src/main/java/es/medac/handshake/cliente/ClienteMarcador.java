@@ -5,7 +5,6 @@ import es.medac.handshake.comun.Protocolo.Rol;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -32,11 +31,11 @@ import java.nio.charset.StandardCharsets;
  */
 public class ClienteMarcador extends ClienteBase {
 
-    private static final String[] CICLOS = {"DAM", "DAW", "ASIR", "SMR", "Otro"};
     private static final String[] COLUMNAS = {"Puesto", "Equipo", "Ciclo", "Tiempo", "Errores"};
 
     private final JTextField equipo = new JTextField(14);
-    private final JComboBox<String> ciclo = new JComboBox<>(CICLOS);
+    /** Ciclo del equipo visitante: texto libre (DAM, DAW, ASIR, SMR, Bachillerato...). */
+    private final JTextField ciclo = new JTextField(10);
     private final JButton empezar = new JButton("Empezar partida");
     private final JButton nueva = new JButton("Nueva partida");
     private final JButton exportar = new JButton("Exportar podio (CSV)");
@@ -53,7 +52,6 @@ public class ClienteMarcador extends ClienteBase {
 
     public ClienteMarcador(String[] args) {
         super(Rol.MARCADOR, args);
-        ciclo.setEditable(true);
 
         titulo.setFont(FUENTE_GRANDE);
         reloj.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 64));
@@ -95,9 +93,11 @@ public class ClienteMarcador extends ClienteBase {
         add(podio, BorderLayout.CENTER);
 
         empezar.addActionListener(e -> empezar());
+        ciclo.addActionListener(e -> empezar()); // ENTER en el ciclo = Empezar partida
         nueva.addActionListener(e -> {
             enviar(Protocolo.RESTART);
             equipo.setText("");
+            ciclo.setText("");
         });
         exportar.addActionListener(e -> exportarCsv());
 
@@ -107,10 +107,19 @@ public class ClienteMarcador extends ClienteBase {
     }
 
     private void empezar() {
+        if (!empezar.isEnabled()) {
+            return; // todavía no están los 3 jugadores (o hay una partida en marcha)
+        }
         String nombre = Protocolo.limpiar(equipo.getText());
-        String c = Protocolo.limpiar(String.valueOf(ciclo.getSelectedItem()));
+        String c = Protocolo.limpiar(ciclo.getText());
         if (nombre.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Escribe el nombre del equipo");
+            equipo.requestFocusInWindow();
+            return;
+        }
+        if (c.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Escribe el nombre del ciclo");
+            ciclo.requestFocusInWindow();
             return;
         }
         enviar(Protocolo.START + " " + nombre + ";" + c);
