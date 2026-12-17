@@ -11,12 +11,12 @@ Ha llegado un paciente a urgencias con varios **cuerpos extraños** dentro. Hay 
 
 | Integrante | Rol en el grupo | Parte del código |
 | --- | --- | --- |
-| _Nombre 1_ | Diseño de objetos / interfaz | `comun/Objeto.java`, `cliente/PanelJuego.java`, `PanelCuadricula.java` e `ImagenesObjetos.java` |
-| _Nombre 2_ | Gráficos y sonido del Sordo | Imágenes de `src/main/resources/objetos/`, `cliente/PanelCuerpo.java` (pantalla del Sordo), canción y `cliente/ReproductorCancion.java` |
-| _Nombre 3_ | Mapa / pantalla del Mudo | `servidor/Cuerpo.java`, `cliente/PanelOrden.java` |
-| _Nombre 4_ | Lógica del juego | `servidor/JuegoCirugia.java`, clientes Sordo y Mudo |
-| _Nombre 5_ | Servidor / Ciego / Marcador | `servidor/Servidor.java`, configuraciones de IntelliJ, `cliente/ClienteCiego.java`, `cliente/ClienteMarcador.java` |
-| _Nombre 6_ | Protocolo / documentación / tests | `servidor/Partida.java`, README y tests |
+| Alejandro | Diseño de objetos / interfaz | `comun/Objeto.java`, `cliente/PanelJuego.java`, `PanelCuadricula.java` e `ImagenesObjetos.java` |
+| Miguel Ángel | Gráficos y sonido del Sordo | Imágenes de `src/main/resources/objetos/`, `cliente/PanelCuerpo.java` (pantalla del Sordo), canción y `cliente/ReproductorCancion.java` |
+| Javier | Mapa / pantalla del Mudo | `servidor/Cuerpo.java`, `cliente/PanelOrden.java` |
+| Paula | Lógica del juego | `servidor/JuegoCirugia.java`, clientes Sordo y Mudo |
+| Alejandro | Servidor / Ciego / Marcador | `servidor/Servidor.java`, configuraciones de IntelliJ, `cliente/ClienteCiego.java`, `cliente/ClienteMarcador.java` |
+| José Miguel | Protocolo / documentación / tests | `servidor/Partida.java`, README y tests |
 
 En la mesa el día 23: un integrante maneja el **Marcador** (registra equipos y lanza partidas) y otro explica las reglas a los visitantes.
 
