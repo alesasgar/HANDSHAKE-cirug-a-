@@ -1,6 +1,5 @@
 package es.medac.handshake.cliente;
 
-import javax.swing.JPanel;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -16,7 +15,7 @@ import java.awt.RenderingHints;
  * Cualquier otro carácter se pinta tal cual: podéis reutilizarlo en vuestra temática
  * o sustituirlo por un panel con imágenes.
  */
-public class PanelCuadricula extends JPanel {
+public class PanelCuadricula extends PanelJuego {
 
     private static final Color VACIA = new Color(0xF2F4F7);
     private static final Color BORDE = new Color(0xB0B8C4);
@@ -31,6 +30,7 @@ public class PanelCuadricula extends JPanel {
         setBackground(Color.WHITE);
     }
 
+    @Override
     public void setDatos(String datos) {
         filas = datos == null || datos.isBlank() ? new String[0] : datos.split("/");
         repaint();
