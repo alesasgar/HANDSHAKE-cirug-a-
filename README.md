@@ -18,7 +18,7 @@ Ha llegado un paciente a urgencias con varios **cuerpos extraños** dentro. Hay 
 | Alejandro | Servidor / Ciego / Marcador | `servidor/Servidor.java`, configuraciones de IntelliJ, `cliente/ClienteCiego.java`, `cliente/ClienteMarcador.java` |
 | José Miguel | Protocolo / documentación / tests | `servidor/Partida.java`, README y tests |
 
-En la mesa el día 23: un integrante maneja el **Marcador** (registra equipos y lanza partidas) y otro explica las reglas a los visitantes.
+En la mesa el día 22: un integrante maneja el **Marcador** (registra equipos y lanza partidas) y otro explica las reglas a los visitantes.
 
 ## 2. Temática: Cirugía de urgencia
 
