@@ -148,6 +148,8 @@ public class Partida {
         switch (resultado) {
             case ACIERTO:
                 enviarA(Rol.CIEGO, Protocolo.FEEDBACK + " OK");
+                // el objetivo avanza (un objeto menos): el Mudo ve su lista actualizada
+                enviarInformacionDeRol(Rol.MUDO);
                 break;
             case FALLO:
                 errores++;
@@ -161,6 +163,7 @@ public class Partida {
         enviarInformacionDeRol(Rol.SORDO);
         if (resultado == Juego.Resultado.VICTORIA) {
             enviarA(Rol.CIEGO, Protocolo.FEEDBACK + " OK");
+            enviarInformacionDeRol(Rol.MUDO);
             terminar(true);
         } else if (restante <= 0) {
             terminar(false);
