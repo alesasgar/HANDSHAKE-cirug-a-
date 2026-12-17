@@ -7,7 +7,7 @@
     <groupId>es.medac</groupId>
     <artifactId>handshake-base</artifactId>
     <version>1.0</version>
-    <name>HANDSHAKE - proyecto base</name>
+    <name>HANDSHAKE - Cirugia de urgencia</name>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
@@ -27,11 +27,29 @@
             <artifactId>slf4j-nop</artifactId>
             <version>2.0.16</version>
         </dependency>
+        <!-- Reproductor de MP3 para la canción del Sordo (Java no reproduce MP3 por sí solo) -->
+        <dependency>
+            <groupId>javazoom</groupId>
+            <artifactId>jlayer</artifactId>
+            <version>1.0.1</version>
+        </dependency>
+        <!-- Tests de la lógica del juego (JuegoCirugiaTest) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.3</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
         <finalName>handshake</finalName>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
             <!-- Genera target/handshake.jar con todas las dependencias dentro -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
