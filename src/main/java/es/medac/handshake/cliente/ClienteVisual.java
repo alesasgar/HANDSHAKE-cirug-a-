@@ -10,17 +10,22 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 
 /**
- * Parte común del SORDO y del MUDO: un reloj arriba y una cuadrícula en el centro.
- * Cada uno decide qué mensaje pinta en la cuadrícula (BOARD o GOAL).
+ * Parte común del SORDO y del MUDO: un reloj arriba y un panel de juego en el centro.
+ * Cada uno decide qué panel usa (PanelCuerpo, PanelOrden...) y qué mensaje pinta en él (BOARD o GOAL).
  */
 public abstract class ClienteVisual extends ClienteBase {
 
-    protected final PanelCuadricula cuadricula = new PanelCuadricula();
+    protected final PanelJuego panel;
     private final JLabel reloj = new JLabel("--:--", SwingConstants.CENTER);
     private final JLabel mensaje = new JLabel("Esperando jugadores...", SwingConstants.CENTER);
 
     protected ClienteVisual(Rol rol, String[] args, String instrucciones) {
+        this(rol, args, instrucciones, new PanelCuadricula());
+    }
+
+    protected ClienteVisual(Rol rol, String[] args, String instrucciones, PanelJuego panel) {
         super(rol, args);
+        this.panel = panel;
         reloj.setFont(FUENTE_GRANDE);
         reloj.setBorder(BorderFactory.createEmptyBorder(10, 0, 0, 0));
         mensaje.setFont(FUENTE_NORMAL);
@@ -33,9 +38,9 @@ public abstract class ClienteVisual extends ClienteBase {
         arriba.add(mensaje, BorderLayout.CENTER);
         arriba.add(ayuda, BorderLayout.SOUTH);
         add(arriba, BorderLayout.NORTH);
-        add(cuadricula, BorderLayout.CENTER);
+        add(panel, BorderLayout.CENTER);
 
-        setSize(640, 760);
+        setSize(640, 900);
         setLocationRelativeTo(null);
     }
 
@@ -61,7 +66,7 @@ public abstract class ClienteVisual extends ClienteBase {
                     mensaje.setText("PAUSA: se ha caído un jugador");
                 } else if ("LISTOS".equals(datos)) {
                     mensaje.setText("Listos. Esperando a que el marcador empiece");
-                    cuadricula.setDatos("");
+                    panel.setDatos("");
                 }
                 break;
             case Protocolo.END:
